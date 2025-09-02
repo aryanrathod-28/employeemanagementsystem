@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Employee Management";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">Employee Management</h2>
+    <button class="btn btn-primary mb-3" id="btnAdd">+ Add Employee</button>
+
+    <table class="table table-bordered" id="empTable">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Position</th>
+                <th>Department</th>
+                <th>Hire Date</th>
+                <th>Salary</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="empModal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Employee</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="empForm" novalidate>
+                    <input type="hidden" id="Id" />
+
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <input class="form-control" id="FirstName" placeholder="First Name" required />
+                            <div class="invalid-feedback">First Name is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input class="form-control" id="LastName" placeholder="Last Name" required />
+                            <div class="invalid-feedback">Last Name is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input class="form-control" type="email" id="Email" placeholder="Email" required />
+                            <div class="invalid-feedback">Valid Email is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input class="form-control" id="Phone" placeholder="Phone" required />
+                            <div class="invalid-feedback">Phone number is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <input class="form-control" id="Position" placeholder="Position" required />
+                            <div class="invalid-feedback">Position is required</div>
+                        </div>
+                        <div class="col-md-3">
+                            <input class="form-control" type="date" id="HireDate" required />
+                            <div class="invalid-feedback">Hire Date is required</div>
+                        </div>
+                        <div class="col-md-3">
+                            <input class="form-control" type="number" id="Salary" placeholder="Salary" required />
+                            <div class="invalid-feedback">Salary is required</div>
+                        </div>
+                        <div class="col-md-6">
+                            <select class="form-control" id="DepartmentId" required>
+                                <option value="">Select Department</option>
+                            </select>
+                            <div class="invalid-feedback">Department is required</div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success" id="btnSave">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/employees.js"></script>
+}
